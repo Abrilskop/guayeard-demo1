@@ -76,51 +76,70 @@ El programa en Python (`main.py`) está diseñado para ser una consola interacti
 
 **Pseudocódigo:**
 
+```pseudocode
 INICIO
-MIENTRAS verdadero HACER
-MOSTRAR "--- Menú de Documentación del Proyecto Aurelion ---"
-MOSTRAR "1. Ver Tema, Problema y Solución"
-MOSTRAR "2. Ver Análisis del Dataset"
-MOSTRAR "3. Ver Pasos, Pseudocódigo y Diagrama"
-MOSTRAR "4. Ver Interacción con Copilot"
-MOSTRAR "5. Salir"
+  MIENTRAS verdadero HACER
+    MOSTRAR "--- Menú de Documentación del Proyecto Aurelion ---"
+    MOSTRAR "1. Ver Tema, Problema y Solución"
+    MOSTRAR "2. Ver Análisis del Dataset"
+    MOSTRAR "3. Ver Pasos, Pseudocódigo y Diagrama"
+    MOSTRAR "4. Ver Interacción con Copilot"
+    MOSTRAR "5. Salir"
 
-LEER opcion_usuario
+    LEER opcion_usuario
 
-SI opcion_usuario == "1" ENTONCES
-  MOSTRAR contenido_seccion_1
-SINO SI opcion_usuario == "2" ENTONCES
-  MOSTRAR contenido_seccion_2
-SINO SI opcion_usuario == "3" ENTONCES
-  MOSTRAR contenido_seccion_3
-SINO SI opcion_usuario == "4" ENTONCES
-  MOSTRAR contenido_seccion_4
-SINO SI opcion_usuario == "5" ENTONCES
-  MOSTRAR "Gracias por consultar la documentación. ¡Hasta luego!"
-  SALIR DEL BUCLE
-SINO
-  MOSTRAR "Opción no válida. Por favor, intente de nuevo."
-FIN SI
+    SI opcion_usuario == "1" ENTONCES
+      MOSTRAR contenido_seccion_1
+    SINO SI opcion_usuario == "2" ENTONCES
+      MOSTRAR contenido_seccion_2
+    SINO SI opcion_usuario == "3" ENTONCES
+      MOSTRAR contenido_seccion_3
+    SINO SI opcion_usuario == "4" ENTONCES
+      MOSTRAR contenido_seccion_4
+    SINO SI opcion_usuario == "5" ENTONCES
+      MOSTRAR "Gracias por consultar la documentación. ¡Hasta luego!"
+      SALIR DEL BUCLE
+    SINO
+      MOSTRAR "Opción no válida. Por favor, intente de nuevo."
+    FIN SI
 
-MOSTRAR "\nPresione Enter para continuar..."
-ESPERAR
-FIN MIENTRAS
+    MOSTRAR "\nPresione Enter para continuar..."
+    ESPERAR
+  FIN MIENTRAS
 FIN
+```
 **Diagrama de Flujo:**
 *(Se describe la estructura del diagrama que representa el pseudocódigo)*
 
-*   **Inicio (Óvalo):** "Inicio del Programa".
-*   **Proceso (Rectángulo):** "Mostrar Menú de Opciones".
-*   **Entrada (Paralelogramo):** "Leer opción_usuario".
-*   **Decisión (Rombo):** "¿opcion_usuario es '1'?"
-    *   **Sí (Flecha):** Proceso (Rectángulo): "Mostrar Sección 1".
-    *   **No (Flecha):** Decisión (Rombo): "¿opcion_usuario es '2'?"
-        *   (Y así sucesivamente para las opciones 2, 3 y 4).
-*   **Decisión (Rombo):** "¿opcion_usuario es '5'?"
-    *   **Sí (Flecha):** Fin (Óvalo): "Fin del Programa".
-    *   **No (Flecha):** Proceso (Rectángulo): "Mostrar Mensaje de Error".
-*   **Conectores (Flechas):** Todas las ramas de proceso (mostrar sección, mostrar error) vuelven al Proceso "Mostrar Menú de Opciones".
+```mermaid
+flowchart TD
+    A([Inicio del Programa])
+    B[Mostrar Menú de Opciones]
+    C[/Leer opcion_usuario/]
+    D{¿opcion_usuario es '1'?}
+    E[Mostrar Sección 1]
+    F{¿opcion_usuario es '2'?}
+    G[Mostrar Sección 2]
+    H{¿opcion_usuario es '3'?}
+    I[Mostrar Sección 3]
+    J{¿opcion_usuario es '4'?}
+    K[Mostrar Sección 4]
+    L{¿opcion_usuario es '5'?}
+    M([Fin del Programa])
+    N[Mostrar Mensaje de Error]
 
+    A --> B --> C --> D
+    D -->|Sí| E --> B
+    D -->|No| F
+    F -->|Sí| G --> B
+    F -->|No| H
+    H -->|Sí| I --> B
+    H -->|No| J
+    J -->|Sí| K --> B
+    J -->|No| L
+    L -->|Sí| M
+    L -->|No| N --> B
+```
 ---
 
 ### 4. Sugerencias y Mejoras Aplicadas con Copilot
